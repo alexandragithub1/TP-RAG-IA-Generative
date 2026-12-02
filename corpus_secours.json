@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Intelligence artificielle générative",
+    "source": "https://fr.wikipedia.org/wiki/Intelligence_artificielle_générative",
+    "content": "L'intelligence artificielle générative désigne des systèmes capables de produire de nouveaux contenus : textes, images, sons, vidéos ou code. Les modèles apprennent des régularités statistiques dans de grandes quantités de données, puis génèrent des sorties à partir d'une demande. Parmi les familles de modèles figurent les grands modèles de langage, les modèles de diffusion et les réseaux antagonistes génératifs (GAN). Ces systèmes sont utilisés pour l'assistance à la rédaction, le prototypage, la création visuelle, l'analyse de documents et la programmation. Leur usage présente aussi des limites : hallucinations, biais dans les données, propriété intellectuelle, confidentialité et consommation de ressources. La qualité d'un résultat dépend de la précision de la consigne, du modèle et des informations fournies. Le RAG cherche à ancrer les réponses d'un modèle de langage dans une base documentaire consultable.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Transformeur génératif préentraîné",
+    "source": "https://fr.wikipedia.org/wiki/Transformeur_génératif_préentraîné",
+    "content": "GPT signifie Generative Pre-trained Transformer : transformeur génératif préentraîné. Un transformeur est une architecture de réseau de neurones fondée notamment sur un mécanisme d'attention. Le préentraînement apprend au modèle des régularités dans des textes. Lors de la génération, le système prédit la suite probable d'une séquence de tokens. Les modèles GPT peuvent être adaptés à des instructions et à des usages conversationnels. Le fait qu'un texte soit plausible ne garantit pas qu'il soit exact. Les modèles peuvent être associés à des outils ou à une recherche documentaire pour améliorer la précision de certaines réponses. Un système RAG combine la recherche de passages pertinents et leur utilisation dans un prompt de génération.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Google Gemini",
+    "source": "https://fr.wikipedia.org/wiki/Google_Gemini",
+    "content": "Gemini désigne une famille de modèles d'intelligence artificielle développée par Google et Google DeepMind, ainsi que des applications qui s'appuient sur ces modèles. La famille Gemini peut traiter plusieurs types d'informations selon les versions : textes, images et autres modalités. Ces modèles sont utilisés pour des assistants, des outils de productivité et des tâches de raisonnement ou de programmation. Il est utile de distinguer le nom de la famille de modèles du nom d'une application destinée au grand public. Comme les autres modèles génératifs, Gemini peut produire des réponses incorrectes ou incomplètes ; des vérifications restent nécessaires pour les usages sensibles.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Grand modèle de langage",
+    "source": "https://fr.wikipedia.org/wiki/Grand_modèle_de_langage",
+    "content": "Un grand modèle de langage, ou LLM (Large Language Model), est un modèle entraîné sur de très grands corpus de textes pour comprendre et produire du langage. Les modèles récents sont souvent fondés sur l'architecture Transformer. Ils représentent le texte en tokens et génèrent des réponses en fonction du contexte. Leurs usages comprennent les questions-réponses, la traduction, le résumé, l'assistance à l'écriture et au code. Ils peuvent cependant halluciner, être sensibles à la formulation d'une question ou manquer d'informations récentes. Une approche Retrieval-Augmented Generation (RAG) consiste à rechercher des documents pertinents avant la réponse afin de fournir un contexte supplémentaire au LLM.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "ChatGPT",
+    "source": "https://fr.wikipedia.org/wiki/ChatGPT",
+    "content": "ChatGPT est un assistant conversationnel développé par OpenAI et lancé publiquement en novembre 2022. Il permet de dialoguer en langage naturel, de demander des explications, de résumer, de traduire, de rédiger des textes et d'aider à programmer. ChatGPT est un produit conversationnel, tandis que GPT désigne une famille de modèles sous-jacents. Selon les versions et fonctionnalités, l'assistant peut aussi exploiter d'autres modalités et des outils. Les réponses sont générées à partir du contexte et des modèles utilisés : elles doivent être vérifiées lorsqu'une exactitude particulière est nécessaire. Le modèle peut être utilisé dans une application RAG si on lui transmet des extraits de documents pertinents avec la question de l'utilisateur.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "LLaMA",
+    "source": "https://fr.wikipedia.org/wiki/LLaMA",
+    "content": "LLaMA (Large Language Model Meta AI) est une famille de grands modèles de langage développée par Meta. Les premières versions ont été présentées en 2023 ; des versions suivantes ont étendu les capacités et les usages possibles. Meta a publié des poids de certains modèles sous des licences assorties de conditions spécifiques. LLaMA est une famille de modèles et non un service conversationnel unique. Des systèmes comme Llama Chat ou des assistants fondés sur LLaMA utilisent les modèles pour interagir avec des utilisateurs. Les LLM peuvent répondre à des questions, résumer ou produire du texte, mais ils peuvent aussi générer des informations erronées. Pour la question « Qui a créé LLaMA ? », la réponse est Meta.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Réseaux antagonistes génératifs",
+    "source": "https://fr.wikipedia.org/wiki/Réseaux_antagonistes_génératifs",
+    "content": "Les réseaux antagonistes génératifs, ou GAN (Generative Adversarial Networks), ont été proposés dans un article de 2014 par Ian Goodfellow et des coauteurs. Ils reposent sur deux réseaux entraînés de façon concurrentielle : le générateur produit des exemples synthétiques et le discriminateur essaie de distinguer les exemples générés des exemples réels. Ce jeu d'apprentissage permet progressivement au générateur de produire des résultats plus réalistes. Les GAN sont notamment utilisés dans la génération et la transformation d'images. Leur entraînement peut être instable et rencontrer des problèmes de diversité des sorties. Les modèles de diffusion, en revanche, génèrent généralement des données en inversant un processus de bruitage progressif, et ne reposent pas sur le même duel générateur-discriminateur.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Apprentissage auto-supervisé",
+    "source": "https://fr.wikipedia.org/wiki/Apprentissage_auto-supervisé",
+    "content": "L'apprentissage auto-supervisé est une approche d'entraînement dans laquelle des objectifs d'apprentissage sont créés à partir des données elles-mêmes, sans demander systématiquement à des humains d'étiqueter chaque exemple. Dans le domaine du langage, un objectif courant consiste à prévoir une partie manquante ou la suite d'une séquence de tokens. Le modèle apprend ainsi des représentations utiles pour plusieurs tâches. L'apprentissage auto-supervisé intervient fréquemment dans le préentraînement des grands modèles de langage. Il se distingue de l'apprentissage supervisé classique, qui s'appuie directement sur des étiquettes fournies, et de l'apprentissage par renforcement, qui apprend à partir de signaux de récompense.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Apprentissage par renforcement",
+    "source": "https://fr.wikipedia.org/wiki/Apprentissage_par_renforcement",
+    "content": "L'apprentissage par renforcement est une méthode dans laquelle un agent apprend à choisir des actions dans un environnement afin de maximiser une récompense cumulative. Il repose sur l'interaction entre des états, des actions et des récompenses. Des approches de renforcement peuvent également servir à ajuster le comportement d'assistants conversationnels à partir de préférences humaines ou de signaux de récompense. L'apprentissage par renforcement ne doit pas être confondu avec le préentraînement auto-supervisé, qui apprend des régularités dans des données. Dans le domaine des assistants, ces méthodes sont souvent complémentaires de l'entraînement initial des modèles et de l'évaluation humaine.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "DALL-E",
+    "source": "https://fr.wikipedia.org/wiki/DALL-E",
+    "content": "DALL-E est une famille de modèles de génération d'images développée par OpenAI. Le système peut créer des images à partir de descriptions rédigées en langage naturel. La famille DALL-E a été annoncée en 2021 et a connu différentes versions. La génération d'image à partir de texte associe les éléments sémantiques d'une consigne à une production visuelle. Parmi les enjeux figurent la fidélité au prompt, les biais, les droits d'auteur et les contenus trompeurs. DALL-E est distinct de Midjourney et de Stable Diffusion, qui sont d'autres outils ou modèles de génération d'images.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Midjourney",
+    "source": "https://fr.wikipedia.org/wiki/Midjourney",
+    "content": "Midjourney est un laboratoire indépendant et un service de génération d'images par intelligence artificielle fondé par David Holz. Il permet aux utilisateurs de produire des illustrations à partir d'instructions textuelles et, selon les fonctions, d'autres éléments visuels. Les utilisateurs peuvent ajuster un prompt et générer plusieurs variantes. Midjourney fait partie des outils connus de création visuelle par IA, aux côtés de DALL-E et Stable Diffusion. Les systèmes de cette catégorie diffèrent par leurs modèles, leurs options, leurs conditions d'utilisation et la manière d'accéder au service. Les images générées peuvent comporter des imperfections et soulever des questions relatives aux droits et à la provenance des contenus.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  },
+  {
+    "title": "Stable Diffusion",
+    "source": "https://fr.wikipedia.org/wiki/Stable_Diffusion",
+    "content": "Stable Diffusion est une famille de modèles de génération d'images à partir de descriptions textuelles, rendue publique en 2022. Le développement initial a notamment impliqué l'équipe CompVis de l'université Ludwig-Maximilian de Munich, avec la participation de Stability AI et Runway. Ce modèle est connu pour sa diffusion de poids permettant, selon les versions et licences, l'exécution sur du matériel personnel. Les modèles de diffusion partent typiquement d'une représentation bruitée et apprennent à retirer progressivement le bruit pour générer une image. Stable Diffusion peut aussi servir à transformer des images existantes ou guider une génération. Contrairement aux GAN, cette méthode ne s'appuie pas sur l'entraînement concurrentiel d'un générateur et d'un discriminateur. Il faut distinguer Stable Diffusion de Midjourney et de DALL-E, même si les trois permettent une génération d'images guidée par du texte.",
+    "note": "Fiche pédagogique de secours, non reproduction intégrale de Wikipédia"
+  }
+]

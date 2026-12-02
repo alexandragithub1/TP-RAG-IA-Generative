@@ -1,40 +1,25 @@
-
 """
-TP RAG — Question 25
-Gestion des secrets Streamlit et interface chatbot RAG.
+TP RAG — Question 26 : modification du texte de l’interface (redéploiement GitHub).
+Lancer depuis le dossier du projet : python -m streamlit run app.py
 """
 
 import os
 import streamlit as st
 
-# --- Question 25 : gestion des secrets ---
-
-# Les secrets Streamlit doivent être récupérés AVANT
-# l'importation de main.py.
-# En local, le fichier .env reste utilisé.
-
+# Question 25 : transférer les secrets Streamlit vers les variables
+# d'environnement AVANT l'importation de main.py.
+# Sur le PC, si aucun secrets.toml n'existe, main.py lira le fichier .env.
 try:
-    for nom in (
-        "OPENAI_API_KEY",
-        "MISTRAL_API_KEY",
-        "LLM_PROVIDER",
-        "CHAT_MODEL",
-        "EMBEDDING_MODEL",
-    ):
+    for nom in ("OPENAI_API_KEY", "MISTRAL_API_KEY", "LLM_PROVIDER",
+                "CHAT_MODEL", "EMBEDDING_MODEL"):
         if nom in st.secrets and st.secrets[nom]:
             os.environ[nom] = str(st.secrets[nom])
-
 except FileNotFoundError:
-    # Aucun fichier secrets.toml en local :
-    # main.py utilisera le fichier .env.
+    # Mode local : pas de fichier .streamlit/secrets.toml.
     pass
 
-
-# Importer main.py après la configuration
 from main import get_retriever, rag_answer
 
-
-# --- Configuration de l'interface ---
 
 st.set_page_config(
     page_title="Chatbot RAG — IA générative",
@@ -43,76 +28,65 @@ st.set_page_config(
 )
 
 st.title("Chatbot RAG — IA générative")
-
 st.caption("Explorez l’intelligence artificielle générative avec notre chatbot RAG !")
 
 
-# --- Chargement du retriever ---
-
+# Charger le retriever une seule fois par session serveur.
 @st.cache_resource
 def charger_retriever():
-    """Charger le retriever une seule fois."""
     return get_retriever()
 
 
 with st.spinner("Connexion à la base documentaire..."):
-    retriever = charger_retriever()
+    try:
+        retriever = charger_retriever()
+    except Exception:
+        st.error(
+            "Impossible d'initialiser le RAG. Vérifiez la clé API autorisée "
+            "et les crédits API dans Streamlit > Settings > Secrets. "
+            "Vous pouvez consulter les logs de l'application."
+        )
+        st.stop()
 
 
-# --- Historique de conversation ---
 
+# L'historique survit aux réexécutions du script par Streamlit.
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 
-# --- Affichage des sources ---
-
 def afficher_sources(sources):
-    """Afficher les sources Wikipédia."""
-
+    """Afficher les pages Wikipédia uniques en liens cliquables."""
     if not sources:
         return
 
     st.markdown("**Sources :**")
-
     for source in sources:
-        st.markdown(
-            f"- [{source['title']}]({source['url']})"
-        )
+        st.markdown(f"- [{source['title']}]({source['url']})")
 
 
 def preparer_sources(docs):
-    """Récupérer les sources sans doublons."""
-
+    """Extraire les sources des chunks, sans doublons."""
     sources = []
     urls_vues = set()
 
     for doc in docs:
         url = doc.metadata.get("source", "")
-
         if url and url not in urls_vues:
             urls_vues.add(url)
-
             sources.append({
-                "title": doc.metadata.get(
-                    "title", "Wikipédia"
-                ),
+                "title": doc.metadata.get("title", "Wikipédia"),
                 "url": url,
             })
 
     return sources
 
 
-# --- Affichage des passages récupérés ---
-
 def preparer_passages(docs):
-    """Conserver les chunks et leurs métadonnées."""
-
+    """Conserver les textes et métadonnées des chunks pour l'historique."""
     return [
         {
-            "title": doc.metadata.get(
-                "title", "Source inconnue"
-            ),
+            "title": doc.metadata.get("title", "Source inconnue"),
             "url": doc.metadata.get("source", ""),
             "content": doc.page_content,
         }
@@ -121,64 +95,33 @@ def preparer_passages(docs):
 
 
 def afficher_passages(passages):
-    """Afficher les chunks dans une zone repliable."""
-
+    """Question 20 : expander avec TOUS les chunks de la réponse."""
     if not passages:
         return
 
-    with st.expander(
-        f"Passages récupérés ({len(passages)})",
-        expanded=False
-    ):
-
+    with st.expander(f"Passages récupérés ({len(passages)})", expanded=False):
         for i, passage in enumerate(passages, start=1):
-
-            st.markdown(
-                f"**Passage {i} — {passage['title']}**"
-            )
-
+            st.markdown(f"**Passage {i} — {passage['title']}**")
             if passage["url"]:
-                st.markdown(
-                    f"[Consulter la source]({passage['url']})"
-                )
-
+                st.markdown(f"[Consulter la source]({passage['url']})")
             st.write(passage["content"])
-
             if i < len(passages):
                 st.divider()
 
 
-# --- Réafficher les anciens messages ---
-
+# Réafficher toutes les réponses précédentes avec LEURS passages.
 for message in st.session_state.messages:
-
     with st.chat_message(message["role"]):
-
         st.markdown(message["content"])
-
         if message["role"] == "assistant":
-
-            afficher_sources(
-                message.get("sources", [])
-            )
-
-            afficher_passages(
-                message.get("passages", [])
-            )
+            afficher_sources(message.get("sources", []))
+            afficher_passages(message.get("passages", []))
 
 
-# --- Zone de saisie ---
-
-question = st.chat_input(
-    "Posez votre question sur l'IA générative..."
-)
-
-
-# --- Génération des réponses ---
+question = st.chat_input("Posez votre question sur l'IA générative...")
 
 if question:
-
-    # Enregistrer la question utilisateur
+    # Ajouter et afficher la nouvelle question.
     st.session_state.messages.append({
         "role": "user",
         "content": question,
@@ -188,39 +131,25 @@ if question:
         st.markdown(question)
 
     with st.chat_message("assistant"):
-
-        with st.spinner(
-            "Recherche et génération de la réponse..."
-        ):
-
+        with st.spinner("Recherche et génération de la réponse..."):
             try:
+                # Le retriever en cache n'est pas reconstruit.
                 reponse, docs = rag_answer(
                     question,
                     retriever=retriever,
                     stream=False,
                 )
-
             except Exception as erreur:
-
-                st.error(
-                    f"Impossible de générer une réponse : {erreur}"
-                )
-
+                st.error(f"Impossible de générer une réponse : {erreur}")
             else:
-
                 sources = preparer_sources(docs)
                 passages = preparer_passages(docs)
 
-                # Afficher la réponse
                 st.markdown(reponse)
-
-                # Afficher les sources
                 afficher_sources(sources)
-
-                # Afficher les passages
                 afficher_passages(passages)
 
-                # Conserver l'historique
+                # Stocker les passages POUR CETTE réponse, et pas les suivants.
                 st.session_state.messages.append({
                     "role": "assistant",
                     "content": reponse,
