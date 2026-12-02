@@ -1,0 +1,26 @@
+CORRECTION STREAMLIT CLOUD — TP RAG
+=================================
+
+CAUSE IDENTIFIÉE : l'ancienne application échoue lorsque Wikipédia refuse les téléchargements (HTTP 429). Les anciens logs montrent aussi une erreur HTTP 402 sur Mistral. Changer de clé ne résout pas l'erreur 429.
+
+FICHIERS À REMPLACER / AJOUTER sur GitHub (racine du dépôt) :
+- main.py : version complète qui charge un corpus local si disponible.
+- app.py : version complète avec message d'erreur compréhensible.
+- corpus_secours.json : 12 FICHES SYNTHÉTIQUES locales pour démarrer même sans Wikipédia.
+
+MODE DE SECOURS : les fiches ne contiennent PAS le texte intégral des 12 articles Wikipédia. Elles permettent de faire fonctionner la démonstration RAG sur un corpus réduit. Les 425 chunks historiques ne seront pas recréés sur le Cloud avec ces fiches. Le lien vers les articles d'origine est conservé comme référence thématique et non comme citation verbatim. Ne pas présenter ces fiches comme des copies intégrales de Wikipédia.
+
+SUR GITHUB :
+1. Ouvrir le dépôt TP-RAG-IA-Generative > Add file > Upload files.
+2. Importer main.py, app.py, corpus_secours.json dans la racine.
+3. Confirmer le commit sur la branche main.
+
+SUR STREAMLIT CLOUD > Settings > Secrets :
+OPENAI_API_KEY = "votre_propre_cle_autorisee"
+LLM_PROVIDER = "openai"
+CHAT_MODEL = "gpt-4.1-mini"
+EMBEDDING_MODEL = "text-embedding-3-small"
+
+Ne pas utiliser une clé commune du professeur dans l'application publique sans son autorisation. Ne jamais coller les clés dans GitHub, le notebook ni les captures.
+
+Le premier démarrage construira la nouvelle base ChromaDB à partir des 12 fiches et nécessitera une clé OpenAI active avec quota API. Puis poser « Qui a créé LLaMA ? ». L'application fonctionnera uniquement si la facturation/les quotas API sont corrects.
